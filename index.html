@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#120f1e" />
+  <meta name="description" content="A quiet visual experience exploring how conditions sustain flourishing across classrooms, systems, leadership, and communities." />
+  <title>Holding the Conditions</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <style>
+    :root{
+      --bg:#120f1e;
+      --edge:rgba(10,7,18,.72);
+      --muted:rgba(255,255,255,.34);
+      --bright:rgba(240,216,168,.82);
+      --bright-soft:rgba(240,216,168,.36);
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html{scroll-behavior:smooth;}
+    html,body{
+      margin:0;padding:0;background:var(--bg);color:white;
+      font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      overflow-x:hidden;
+    }
+    body{
+      min-height:100vh;
+      background: radial-gradient(circle at center, rgba(255,255,255,.02), transparent 55%), var(--bg);
+    }
+    main{
+      width:100%;
+    }
+    section.panel{
+      position:relative;
+      height:100svh;
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      scroll-snap-align:start;
+      isolation:isolate;
+      background:var(--bg);
+    }
+    .frame{
+      position:absolute;
+      inset:0;
+      display:grid;
+      place-items:center;
+      padding:max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+      overflow:hidden;
+    }
+    .frame img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      object-position:center center;
+      user-select:none;
+      -webkit-user-drag:none;
+      filter: drop-shadow(0 0 24px rgba(0,0,0,.18));
+    }
+    .frame::after{
+      content:"";
+      position:absolute; inset:0;
+      pointer-events:none;
+      box-shadow: inset 0 0 120px var(--edge), inset 0 0 240px rgba(10,7,18,.24);
+    }
+    .veil{
+      position:absolute; inset:0;
+      background:linear-gradient(to bottom, rgba(18,15,30,.10), rgba(18,15,30,.02) 16%, rgba(18,15,30,.02) 84%, rgba(18,15,30,.14));
+      pointer-events:none;
+      z-index:2;
+    }
+    .nav{
+      position:fixed;
+      right:max(16px, env(safe-area-inset-right));
+      top:50%;
+      transform:translateY(-50%);
+      z-index:20;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      mix-blend-mode:screen;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:999px;
+      background:var(--bright-soft);
+      box-shadow:0 0 10px rgba(240,216,168,.06);
+      transition:transform .35s ease, background-color .35s ease, box-shadow .35s ease, opacity .35s ease;
+      opacity:.72;
+      border:0;
+      padding:0;
+      cursor:pointer;
+    }
+    .dot.active{
+      background:var(--bright);
+      box-shadow:0 0 14px rgba(240,216,168,.32);
+      transform:scale(1.35);
+      opacity:1;
+    }
+    .hint{
+      position:fixed;
+      left:50%;
+      bottom:max(18px, env(safe-area-inset-bottom));
+      transform:translateX(-50%);
+      z-index:20;
+      color:var(--muted);
+      font-size:11px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      opacity:.58;
+      transition:opacity .5s ease;
+      text-align:center;
+      pointer-events:none;
+    }
+    body.scrolled .hint{opacity:.18;}
+    .topfade{
+      position:fixed; inset:0 0 auto 0; height:60px; z-index:15;
+      background:linear-gradient(to bottom, rgba(18,15,30,.22), transparent);
+      pointer-events:none;
+    }
+    @media (max-width: 700px){
+      .nav{right:10px; gap:8px;}
+      .dot{width:7px;height:7px;}
+      .hint{font-size:10px; max-width:80vw;}
+    }
+  </style>
+</head>
+<body>
+  <div class="topfade"></div>
+  <nav class="nav" aria-label="Page navigation"></nav>
+  <div class="hint">Scroll slowly · or tap dots to move through the sequence</div>
+
+  <main id="main">
+    <section class="panel" id="p0"><div class="frame"><img src="assets/00_silent_entry.jpg" alt="" /></div><div class="veil"></div></section>
+    <section class="panel" id="p1"><div class="frame"><img src="assets/01_cover.jpg" alt="Holding the Conditions That Sustain Flourishing" /></div><div class="veil"></div></section>
+    <section class="panel" id="p2"><div class="frame"><img src="assets/02_orientation.jpg" alt="Orientation" /></div><div class="veil"></div></section>
+    <section class="panel" id="p3"><div class="frame"><img src="assets/03_classrooms.jpg" alt="In Classrooms" /></div><div class="veil"></div></section>
+    <section class="panel" id="p4"><div class="frame"><img src="assets/04_systems.jpg" alt="In Educational Systems" /></div><div class="veil"></div></section>
+    <section class="panel" id="p5"><div class="frame"><img src="assets/05_communities.jpg" alt="In Communities" /></div><div class="veil"></div></section>
+    <section class="panel" id="p6"><div class="frame"><img src="assets/06_leadership.jpg" alt="In Leadership" /></div><div class="veil"></div></section>
+    <section class="panel" id="p7"><div class="frame"><img src="assets/07_integration.jpg" alt="Flourishing is sustained by the conditions a community is willing to hold" /></div><div class="veil"></div></section>
+    <section class="panel" id="p8"><div class="frame"><img src="assets/08_silent_exit.jpg" alt="" /></div><div class="veil"></div></section>
+  </main>
+
+  <script>
+    const ids = ["p0","p1","p2","p3","p4","p5","p6","p7","p8"];
+    const nav = document.querySelector('.nav');
+    ids.forEach((id, i) => {
+      const b = document.createElement('button');
+      b.className = 'dot' + (i === 0 ? ' active' : '');
+      b.setAttribute('aria-label', 'Go to section ' + (i+1));
+      b.addEventListener('click', () => document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'}));
+      nav.appendChild(b);
+    });
+    const dots = [...document.querySelectorAll('.dot')];
+    const sections = ids.map(id => document.getElementById(id));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const idx = sections.indexOf(entry.target);
+          dots.forEach((d,i) => d.classList.toggle('active', i === idx));
+          if (window.scrollY > 20) document.body.classList.add('scrolled');
+        }
+      });
+    }, { threshold: 0.62 });
+    sections.forEach(s => observer.observe(s));
+    // iOS preloading
+    ids.forEach((_, i) => { const img = new Image(); img.src = `assets/${String(i).padStart(2,'0')}${i===0?'_silent_entry':i===1?'_cover':i===2?'_orientation':i===3?'_classrooms':i===4?'_systems':i===5?'_communities':i===6?'_leadership':i===7?'_integration':'_silent_exit'}.jpg`; });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
